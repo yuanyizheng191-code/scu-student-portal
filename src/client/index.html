@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCU Student Information System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Southern Cross University</h1>
+                <h2>Student Information System</h2>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Please enter student ID or name to search..." 
+                        autocomplete="off"
+                    >
+                    <button id="searchBtn" class="search-btn">
+                        <span class="search-icon">🔍</span>
+                        Search
+                    </button>
+                </div>
+                <div class="search-tips">
+                    <p>💡 Search Tips: You can search by student ID (e.g., 12345678) or name (e.g., Zhang San)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h3>Search Results</h3>
+                <div class="results-info">
+                    <span id="resultsCount">0</span> records
+                </div>
+            </div>
+            <div class="results-container" id="resultsContainer">
+                <!-- Search results will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Student Details -->
+        <section class="detail-section" id="detailSection" style="display: none;">
+            <div class="detail-header">
+                <h3>Student Detailed Information</h3>
+                <button id="backBtn" class="back-btn">← Back to Search</button>
+            </div>
+            <div class="detail-container" id="detailContainer">
+                <!-- Student details will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- All Students List -->
+        <section class="all-students-section">
+            <div class="section-header">
+                <h3>All Students List</h3>
+                <span class="total-count">Total <span id="totalStudents">0</span> students</span>
+            </div>
+            <div class="students-grid" id="studentsGrid">
+                <!-- All student cards will be dynamically loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

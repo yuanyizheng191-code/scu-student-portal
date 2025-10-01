@@ -1,0 +1,21 @@
+{
+  "name": "scu-student-portal",
+  "version": "1.0.0",
+  "description": "SCU Student Information Query System - No Authentication",
+  "main": "src/server/app.js",
+  "scripts": {
+    "start": "node src/server/app.js",
+    "dev": "nodemon src/server/app.js",
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["student", "query", "scu"],
+  "author": "Your Name",
+  "license": "MIT"
+}
