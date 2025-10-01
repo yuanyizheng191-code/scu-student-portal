@@ -301,3 +301,24 @@ class StudentPortal {
 document.addEventListener('DOMContentLoaded', () => {
     new StudentPortal();
 });
+// Enhance search function - add search history
+class SearchHistory {
+    constructor() {
+        this.history = JSON.parse(localStorage.getItem('searchHistory')) || [];
+        this.init();
+    }
+
+    init() {
+        // Search history function
+        console.log('Search history function loaded');
+    }
+
+    addToHistory(searchTerm) {
+        if (searchTerm && !this.history.includes(searchTerm)) {
+            this.history.unshift(searchTerm);
+            this.history = this.history.slice(0, 5); 
+            localStorage.setItem('searchHistory', JSON.stringify(this.history));
+        }
+    }
+}
+
