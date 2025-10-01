@@ -1,7 +1,7 @@
 {
   "name": "scu-student-portal",
   "version": "1.0.0",
-  "description": "SCU Student Information Query System - No Authentication",
+  "description": "SCU Student Information Query System v1.0.0 - Production Release",
   "main": "src/server/app.js",
   "scripts": {
     "start": "node src/server/app.js",
