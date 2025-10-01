@@ -301,3 +301,80 @@ class StudentPortal {
 document.addEventListener('DOMContentLoaded', () => {
     new StudentPortal();
 });
+// Add at the end of the file, before the StudentPortal class\class SearchHistory {
+class SearchHistory {
+    constructor() {
+        this.history = JSON.parse(localStorage.getItem('searchHistory')) || [];
+        this.init();
+    }
+
+    init() {
+        // You can initialize search history UI here
+        console.log('Search history feature loaded, history records:', this.history);
+    }
+
+    addToHistory(searchTerm) {
+        if (searchTerm && !this.history.includes(searchTerm)) {
+            this.history.unshift(searchTerm);
+            this.history = this.history.slice(0, 5); // Keep only the latest 5 records
+            localStorage.setItem('searchHistory', JSON.stringify(this.history));
+            this.displayHistory();
+        }
+    }
+
+    displayHistory() {
+        // In a real project, this would update the UI to display search history
+        console.log('Updating search history display:', this.history);
+    }
+
+    getHistory() {
+        return this.history;
+    }
+}
+
+// Use search history in the StudentPortal class
+class StudentPortal {
+    constructor() {
+        this.searchHistory = new SearchHistory();
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadAllStudents();
+        console.log('Search history:', this.searchHistory.getHistory());
+    }
+
+    // Add search history in handleSearch method
+    async handleSearch(e) {
+        if (e) e.preventDefault();
+        
+        const searchTerm = document.getElementById('searchInput').value.trim();
+        
+        // Frontend validation
+        if (!searchTerm) {
+            this.showMessage('Please enter search keyword', 'error');
+            return;
+        }
+
+        try {
+            this.showLoading(true);
+            const response = await fetch(`/api/students/search?q=${encodeURIComponent(searchTerm)}`);
+            const result = await response.json();
+
+            if (result.success) {
+                // Add to search history
+                this.searchHistory.addToHistory(searchTerm);
+                this.displaySearchResults(result.data, result.searchTerm);
+            } else {
+                this.showMessage(result.message, 'error');
+            }
+        } catch (error) {
+            console.error('Search error:', error);
+            this.showMessage('Search failed, please check your network connection', 'error');
+        } finally {
+            this.showLoading(false);
+        }
+    }
+
+}
