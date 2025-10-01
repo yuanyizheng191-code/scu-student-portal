@@ -1,0 +1,13 @@
+# Ignore system files
+bin/
+cmd/
+dev/
+etc/
+mingw64/
+usr/
+*.exe
+*.dat
+*.msg
+ReleaseNotes.html
+LICENSE.txt
+unins000.*
