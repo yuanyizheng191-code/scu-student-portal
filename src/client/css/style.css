@@ -351,6 +351,7 @@ body {
         align-items: flex-start;
     }
 }
+<<<<<<< HEAD
 /* 响应式设计增强 */
 @media (max-width: 480px) {
     .container {
@@ -388,4 +389,37 @@ body {
     padding: 15px;
     border-radius: 5px;
     text-align: center;
+=======
+/* 页脚样式 */
+.footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
 }
+
+.footer-content p {
+    margin: 5px 0;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* 错误页面样式 */
+.error-page {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.error-page h1 {
+    font-size: 3rem;
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+
+.error-page p {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    margin-bottom: 30px;
+>>>>>>> main
+}/* 响应式优化 - feature分支专属 */

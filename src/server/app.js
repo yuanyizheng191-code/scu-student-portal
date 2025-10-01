@@ -8,6 +8,8 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Static file serving - adapted for Vercel
 app.use(express.static(path.join(__dirname, '../client')));
 
 // Mock student data
@@ -106,12 +108,26 @@ const courses = [
   }
 ];
 
+// API Information endpoint
+app.get('/api/info', (req, res) => {
+  res.json({
+    name: 'SCU Student Portal API',
+    version: '1.0.0',
+    description: 'Student Information Query System API',
+    environment: process.env.NODE_ENV || 'development',
+    totalStudents: students.length,
+    totalCourses: courses.length
+  });
+});
+
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.json({ 
     status: 'OK', 
     timestamp: new Date().toISOString(),
-    totalStudents: students.length
+    totalStudents: students.length,
+    environment: process.env.NODE_ENV || 'development',
+    server: 'SCU Student Portal API'
   });
 });
 
@@ -171,18 +187,54 @@ app.get('/api/courses/:studentId', (req, res) => {
   });
 });
 
-// Home page route
+// Get all courses
+app.get('/api/courses', (req, res) => {
+  res.json({
+    success: true,
+    data: courses,
+    total: courses.length
+  });
+});
+
+// Home page route - serve the main application
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../client/index.html'));
 });
 
-// 404 handling
-app.use('*', (req, res) => {
-  res.status(404).json({ success: false, message: 'API does not exist' });
+// Catch-all route for client-side routing (for Vercel SPA support)
+app.get('*', (req, res) => {
+  // If it's an API route that doesn't exist
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ 
+      success: false, 
+      message: 'API endpoint not found' 
+    });
+  }
+  
+  // For all other routes, serve the index.html for client-side routing
+  res.sendFile(path.join(__dirname, '../client/index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(` Student Information System running on http://localhost:${PORT}`);
-  console.log(` Health check: http://localhost:${PORT}/health`);
-  console.log(` Search API: http://localhost:${PORT}/api/students/search?q=keyword`);
+// Error handling middleware
+app.use((err, req, res, next) => {
+  console.error('Server Error:', err);
+  res.status(500).json({ 
+    success: false, 
+    message: process.env.NODE_ENV === 'production' ? 'Internal Server Error' : err.message 
+  });
 });
+
+// Start server only in development environment
+// In production, Vercel will handle the serverless function
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`🎓 Student Information System running on http://localhost:${PORT}`);
+    console.log(`📊 Health check: http://localhost:${PORT}/health`);
+    console.log(`🔍 Search API: http://localhost:${PORT}/api/students/search?q=keyword`);
+    console.log(`📚 API Info: http://localhost:${PORT}/api/info`);
+    console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
+  });
+}
+
+// Export the app for Vercel serverless functions
+module.exports = app;
