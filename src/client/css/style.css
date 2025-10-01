@@ -351,6 +351,45 @@ body {
         align-items: flex-start;
     }
 }
+<<<<<<< HEAD
+/* 响应式设计增强 */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .student-card {
+        padding: 15px;
+    }
+    
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 加载动画增强 */
+.loading-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+/* 错误状态样式 */
+.error-state {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+=======
 /* 页脚样式 */
 .footer {
     background: #2c3e50;
@@ -382,4 +421,5 @@ body {
     font-size: 1.2rem;
     color: #7f8c8d;
     margin-bottom: 30px;
-}
+>>>>>>> main
+}/* 响应式优化 - feature分支专属 */
