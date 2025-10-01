@@ -301,7 +301,11 @@ class StudentPortal {
 document.addEventListener('DOMContentLoaded', () => {
     new StudentPortal();
 });
+<<<<<<< HEAD
+// Enhance search function - add search history
+=======
 // Add at the end of the file, before the StudentPortal class\class SearchHistory {
+>>>>>>> main
 class SearchHistory {
     constructor() {
         this.history = JSON.parse(localStorage.getItem('searchHistory')) || [];
@@ -309,13 +313,26 @@ class SearchHistory {
     }
 
     init() {
+<<<<<<< HEAD
+        // Search history function
+        console.log('Search history function loaded');
+=======
         // You can initialize search history UI here
         console.log('Search history feature loaded, history records:', this.history);
+>>>>>>> main
     }
 
     addToHistory(searchTerm) {
         if (searchTerm && !this.history.includes(searchTerm)) {
             this.history.unshift(searchTerm);
+<<<<<<< HEAD
+            this.history = this.history.slice(0, 5); 
+            localStorage.setItem('searchHistory', JSON.stringify(this.history));
+        }
+    }
+}
+
+=======
             this.history = this.history.slice(0, 5); // Keep only the latest 5 records
             localStorage.setItem('searchHistory', JSON.stringify(this.history));
             this.displayHistory();
@@ -378,3 +395,5 @@ class StudentPortal {
     }
 
 }
+>>>>>>> main
+// 搜索历史功能 - feature分支专属
